@@ -139,6 +139,7 @@ Both the snowfall and temperature rasters were then plotted using `ggplot()` wit
 ```{r}
 #| code-fold: true
 #| warning: false
+#| message: false
 
 maxval=max(minmax(snowfall_rasters_in$sf_1))
 ggplot()+geom_spatraster(data=snowfall_rasters_in$sf_1)+
@@ -468,25 +469,7 @@ complete_table<-inner_join(weather,indices,join_by(date))
 
 # Results
 
-```{r}
-summary_table<-complete_table|>
-  mutate(
-    period=case_when(
-      years<=1999~"1995-1999",
-      years>=2000 & years<=2004~"2000-2004",
-      years>=2005 & years<=2009~"2005-2009",
-      years>=2010 & years<=2014~"2010-2014",
-      years>=2015 & years<=2019~"2015-2019",
-      years>=2020 & years<=2026~"2020-2026"
-    )
-  )|>
-  group_by(period)|>
-  summarise(Buffalo_Snow=mean(Buffalo_snow),
-            Toronto_Snow = mean(Toronto_snow),
-            Pittsburgh_Snow=mean(Pittsburgh_snow),
-            Philadelphia_Snow=mean(Philadelphia_snow))
-knitr::kable(tibble(summary_table),caption="Average 4-Month Monthly Snowfall")
-```
+Before interpreting any relationships, time series of temperature, snowfall, and climate index were constructed. Because winter seasons span two years, a new season column was appended to the joined table, indicating the start year of each winter season.
 
 ```{r}
 #| code-fold: true
@@ -559,6 +542,8 @@ complete_table<-complete_table|>
   ))
 ```
 
+The corresponding temperature, snowfall, and climate index value for each season was computed by taking the average value for each month in a given winter season.
+
 ```{r}
 summary_winter<-complete_table|>
   group_by(winter)|>
@@ -576,6 +561,9 @@ summary_winter<-complete_table|>
             pna_index_avg=mean(pna_index)
             )
 ```
+
+To properly format the data frame for plotting purposes, the data was divided into three separate data frames for temperature, snowfall, and climate indices and plotted using `dygraphs()`.
+
 ```{r}
 dygraph_temp<-summary_winter|>
   select(winter,Buffalo_avg_temp,Toronto_avg_temp,Pittsburgh_avg_temp,Philadelphia_avg_temp)
@@ -604,6 +592,7 @@ dygraph(dygraph_temp,main = "Average Winter Month Temperature")|>
 ```
 ### Snowfall
 ```{r,fig.width=5,fig.height=3}
+#| code-fold: true
 dygraph(dygraph_snow,main = "Average Winter Month Snowfall")|>
   dySeries("Buffalo_avg_snow",label="Buffalo",color = "lightgreen")|>
   dySeries("Toronto_avg_snow",label="Toronto",color="orange")|>
@@ -618,6 +607,7 @@ dygraph(dygraph_snow,main = "Average Winter Month Snowfall")|>
 ```
 ### Climate Indices
 ```{r,fig.width=5,fig.height=3}
+#| code-fold: true
 dygraph(dygraph_index,main = "Average Winter Climate Index Value")|>
   dySeries("soi_index_avg",label="SOI",color = "lightgreen")|>
   dySeries("nao_index_avg",label="NAO",color="orange")|>
@@ -630,16 +620,19 @@ dygraph(dygraph_index,main = "Average Winter Climate Index Value")|>
   dyRangeSelector(height = 20)
 ```
 ::::
-### Temperature vs Snowfall
 
-```{r}
+Simple linear regressions were first conducted on each meteorological variable and climate index value for each city. The lowest p-values were 
 
-```
+- Buffalo Temperature vs NAO (p=0.061)
+- Pittsburgh Temperature vs NAO (p=0.004**)
+- Philadelphia Temperature vs NAO (p=0.008**)
+- Pittsburgh Snowfall vs NAO (p=0.007**)
+- Philadelphia Snowfall vs NAO (p=0.009**)
 
 ::::{.panel-tabset}
 ### Buffalo Temp
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_temp~soi_index)),digits=3,
              caption="Buffalo Temperature vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_temp~nao_index)),digits=3,
@@ -651,7 +644,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_temp~tna_index)),digits=
 ```
 ### Toronto Temp
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_temp~soi_index)),digits=3,
              caption="Toronto Temperature vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_temp~nao_index)),digits=3,
@@ -663,7 +656,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Toronto_temp~tna_index)),digits=
 ```
 ### Pittsburgh Temp
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~soi_index)),digits=3,
              caption="Pittsburgh Temperature vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~nao_index)),digits=3,
@@ -675,7 +668,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~tna_index)),digi
 ```
 ### Philadelphia Temp
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~soi_index)),digits=3,
              caption="Philadelphia Temperature vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~nao_index)),digits=3,
@@ -687,7 +680,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~tna_index)),di
 ```
 ### Buffalo Snow
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_snow~soi_index)),digits=3,
              caption="Buffalo Snowfall vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_snow~nao_index)),digits=3,
@@ -699,7 +692,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_snow~tna_index)),digits=
 ```
 ### Toronto Snow
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~soi_index)),digits=3,
              caption="Toronto Snowfall vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~nao_index)),digits=3,
@@ -711,7 +704,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~tna_index)),digits=
 ```
 ### Pittsburgh Snow
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~soi_index)),digits=3,
              caption="Pittsburgh Snowfall vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~nao_index)),digits=3,
@@ -723,7 +716,7 @@ knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~tna_index)),digi
 ```
 ### Philadelphia Snow
 ```{r}
-#| echo: false
+#| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~soi_index)),digits=3,
              caption="Philadelphia Snowfall vs SOI")
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~nao_index)),digits=3,
@@ -734,6 +727,16 @@ knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~tna_index)),di
              caption="Philadelphia Snowfall vs TNA")
 ```
 ::::
+Simple linear regressions were then conducted on between climate indices. The lowest p-values were 
+
+Different Ocean
+
+-SOI vs TNA (p=0.029*)
+
+Same Ocean
+
+-SOI vs PNA (p=0.005**)
+-NAO vs TNA (p=0.035*)
 
 ::::{.panel-tabset}
 ### Different Ocean
