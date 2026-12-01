@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://TylerL25.github.io/Final_Project_Template/index.html</loc>
+    <lastmod>2026-12-01T18:34:13.533Z</lastmod>
+  </url>
+  <url>
     <loc>https://TylerL25.github.io/Final_Project_Template/about.html</loc>
-    <lastmod>2026-12-01T04:42:10.911Z</lastmod>
+    <lastmod>2026-12-01T18:34:13.529Z</lastmod>
   </url>
   <url>
     <loc>https://TylerL25.github.io/Final_Project_Template/data/Readme.html</loc>
-    <lastmod>2026-12-01T04:42:10.913Z</lastmod>
-  </url>
-  <url>
-    <loc>https://TylerL25.github.io/Final_Project_Template/index.html</loc>
-    <lastmod>2026-12-01T04:42:10.914Z</lastmod>
+    <lastmod>2026-12-01T18:34:13.532Z</lastmod>
   </url>
 </urlset>
