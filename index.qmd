@@ -11,11 +11,11 @@ format:
 
 # Introduction
 
-Although long-term climate trends are not as noticeable as day-to-day weather conditions, they affect long-term patterns of day-to-day weather significantly. Several climate patterns affect the weather in the United States, with the El Niño Southern Oscillation (ENSO) cycle being the most impactful and well-known, especially in winter (NOAA, 2026). These patterns are tracked through spatial patterns of different types of variables. ENSO and most indices are dependent on sea-surface temperature patterns, while smaller-scale indices such as the North Atlantic Oscillation (NAO) are dependent on changes in air pressure. These climate indices are quantifications of climate patterns that are typically standardized, such that a normal pattern has an index value of 0 and anomalous patterns are assigned a negative or positive value. A positive ENSO phase (El Niño) typically brings wetter conditions to the Southwestern United States and warmer and drier conditions to Northeast, while a negative ENSO phase (La Niña) brings the opposite weather conditions.
+Although long-term climate trends are not as noticeable as day-to-day weather conditions, they affect long-term patterns of day-to-day weather significantly. Several climate patterns affect the weather in the United States, with the El Niño Southern Oscillation (ENSO) cycle being the most impactful and well-known, especially in winter (NOAA, 2026). These patterns are tracked through spatial patterns of different types of variables. ENSO and most indices are dependent on sea-surface temperature patterns, while smaller-scale indices such as the North Atlantic Oscillation (NAO) are dependent on changes in air pressure. These climate indices are quantifications of climate patterns that are typically standardized, such that a normal pattern has an index value of 0 and anomalous patterns are assigned a negative or positive value. A positive ENSO phase (El Niño) typically brings wetter conditions to the Southwestern United States and warmer and drier conditions to Northeast, while a negative ENSO phase (La Niña) brings the opposite weather conditions (NOAA, 2026).
 
 ![Typical El Nino effects in the United States during winter. Source: [NOAA](https://www.noaa.gov/understanding-el-nino)](data/GRAPHIC-062026-Jetstream-El-Nino-impacts-in-winter-NOAA-credit(1).png){width="80%"}
 
-Though ENSO is more significant than NAO, areas further away from the Pacific ocean may be influenced more by closer indices, such as NAO. In addition, certain combinations of indices may lead to different effects, such as the snowy winter of 2009/2010 occuring due to a negative NAO and positive ENSO combination (Seager et al., 2010). This study aims to analyze the severity of past winters in the Northeast and determine if there are any relationships between winter severity and climate indices.
+Though ENSO is more significant than NAO, areas further away from the Pacific ocean may be influenced more by closer indices, such as NAO. In addition, certain combinations of indices may lead to different effects, such as the snowy winter of 2009/2010 occurring due to a negative NAO and positive ENSO combination (Seager et al., 2010). This study aims to analyze the severity of past winters in the Northeast and determine if there are any relationships between winter severity and climate indices.
 
 ## Project Goals
 
@@ -573,6 +573,7 @@ dygraph_index<-summary_winter|>
   select(winter,soi_index_avg,nao_index_avg,pna_index_avg,tna_index_avg)
 ```
 
+
 :::: {.panel-tabset}
 ### Temperature
 ```{r,fig.width=5,fig.height=3}
@@ -590,6 +591,9 @@ dygraph(dygraph_temp,main = "Average Winter Month Temperature")|>
   
   
 ```
+
+The temperature time series suggest that the temperatures of each city are highly correlated to each other, as they all follow the same pattern and share peaks and troughs.Notable peaks of warmer temperatures occurred in the winters of 2001, 2011, 2015, and 2022 while notable troughs of colder temperatures occurred in the winters of 2002, 2013, and 2014. Buffalo and Toronto have had the coldest temperatures, while Pittsburgh and Philadelphia have the warmest temperatures.
+
 ### Snowfall
 ```{r,fig.width=5,fig.height=3}
 #| code-fold: true
@@ -605,6 +609,9 @@ dygraph(dygraph_snow,main = "Average Winter Month Snowfall")|>
   dyRangeSelector(height = 20)
   
 ```
+
+The snowfall time series suggest that some correlation exists between the snowfall of different cities. Peaks and troughs are somewhat aligned, notably with the strongest peaks and troughs. Prominent peaks of higher snowfall occurred in the winters of 2002, 2008, and 2014 while troughs of lower snowfall amounts occurred in the winters of 2011, 2022, and 2023. During most seasons, Buffalo has had the greatest snowfall, though Toronto follows close behind, surpassing Buffalo in the winters of 1996, 2007, and 2012. Philadelphia and Pittsburgh have normally received the least amount of snowfall, though there have been a few seasons where their snowfall became close or even surpassed Toronto or even Buffalo average snowfall, such as in the winters of 1995 and 2009.
+
 ### Climate Indices
 ```{r,fig.width=5,fig.height=3}
 #| code-fold: true
@@ -619,18 +626,21 @@ dygraph(dygraph_index,main = "Average Winter Climate Index Value")|>
   dyLegend(labelsSeparateLines = TRUE,width=130)|>
   dyRangeSelector(height = 20)
 ```
+
+The time series of climate indices indicates the highest amount of variability with the SOI index, the atmospheric component of ENSO. The strongest El Niño winters have been in 2007 and 2010 with values of 2.85 and 3.8, while the strongest La Niña winters have been in 1997 and 2015 with values of -2.85 and -2.12, respectfully. There does not appear to be any visual signs of correlation between any two types of climate indices. 
+
 ::::
 
-Simple linear regressions were first conducted on each meteorological variable and climate index value for each city. The lowest p-values were 
-
-- Buffalo Temperature vs NAO (p=0.061)
-- Pittsburgh Temperature vs NAO (p=0.004**)
-- Philadelphia Temperature vs NAO (p=0.008**)
-- Pittsburgh Snowfall vs NAO (p=0.007**)
-- Philadelphia Snowfall vs NAO (p=0.009**)
+Simple linear regressions were first conducted on each meteorological variable and climate index value for each city.
 
 ::::{.panel-tabset}
 ### Buffalo Temp
+
+**Strongest & Weakest Relationships:**
+
+- Buffalo T vs NAO | Temp = 1.323x  | p = 0.061
+- Buffalo T vs PNA | Temp = -0.165x | p = 0.821
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_temp~soi_index)),digits=3,
@@ -643,6 +653,12 @@ knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_temp~tna_index)),digits=
              caption="Buffalo Temperature vs TNA")
 ```
 ### Toronto Temp
+
+**Strongest & Weakest Relationships:**
+
+- Toronto T vs NAO | Temp = 0.813x | p = 0.258
+- Toronto T vs PNA | Temp = 0.028x | p = 0.970
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_temp~soi_index)),digits=3,
@@ -655,6 +671,12 @@ knitr::kable(broom::tidy(lm(data=complete_table,Toronto_temp~tna_index)),digits=
              caption="Toronto Temperature vs TNA")
 ```
 ### Pittsburgh Temp
+
+**Strongest & Weakest Relationships:**
+
+- Pittsburgh T vs NAO | Temp = 1.837x | p = 0.004**
+- Pittsburgh T vs TNA | Temp = 0.815x | p = 0.674
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~soi_index)),digits=3,
@@ -666,7 +688,14 @@ knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~pna_index)),digi
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_temp~tna_index)),digits=3,
              caption="Pittsburgh Temperature vs TNA")
 ```
+
 ### Philadelphia Temp
+
+**Strongest & Weakest Relationships:**
+
+- Philadelphia T vs NAO | Temp = 1.605x  | p = 0.008**
+- Philadelphia T vs SOI | Temp = -0.084x | p = 0.792
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~soi_index)),digits=3,
@@ -678,7 +707,15 @@ knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~pna_index)),di
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_temp~tna_index)),digits=3,
              caption="Philadelphia Temperature vs TNA")
 ```
+
 ### Buffalo Snow
+
+**Strongest & Weakest Relationships:**
+
+- Buffalo Sn vs NAO | Snow = -1.146x | p = 0.128
+- Buffalo Sn vs SOI | Snow = 0.042x  | p = 0.915
+
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_snow~soi_index)),digits=3,
@@ -691,6 +728,12 @@ knitr::kable(broom::tidy(lm(data=complete_table,Buffalo_snow~tna_index)),digits=
              caption="Buffalo Snowfall vs TNA")
 ```
 ### Toronto Snow
+
+**Strongest & Weakest Relationships:**
+
+- Toronto Sn vs TNA | Snow = -3.327x | p = 0.130
+- Toronto Sn vs PNA | Snow = 0.115x  | p = 0.878
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~soi_index)),digits=3,
@@ -702,7 +745,14 @@ knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~pna_index)),digits=
 knitr::kable(broom::tidy(lm(data=complete_table,Toronto_snow~tna_index)),digits=3,
              caption="Toronto Snowfall vs TNA")
 ```
+
 ### Pittsburgh Snow
+
+**Strongest & Weakest Relationships:**
+
+- Pittsburgh Sn vs NAO | Snow = -1.567x | p = 0.007**
+- Pittsburgh Sn vs TNA | Snow = -0.183x | p = 0.918
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~soi_index)),digits=3,
@@ -714,7 +764,14 @@ knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~pna_index)),digi
 knitr::kable(broom::tidy(lm(data=complete_table,Pittsburgh_snow~tna_index)),digits=3,
              caption="Pittsburgh Snowfall vs TNA")
 ```
+
 ### Philadelphia Snow
+
+**Strongest & Weakest Relationships:**
+
+- Philadelphia Sn vs NAO | Snow = -1.712x | p = 0.009**
+- Philadelphia Sn vs PNA | Snow = 0.036x  | p = 0.958
+
 ```{r}
 #| code-fold: true
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~soi_index)),digits=3,
@@ -726,20 +783,20 @@ knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~pna_index)),di
 knitr::kable(broom::tidy(lm(data=complete_table,Philadelphia_snow~tna_index)),digits=3,
              caption="Philadelphia Snowfall vs TNA")
 ```
+
 ::::
-Simple linear regressions were then conducted on between climate indices. The lowest p-values were 
 
-Different Ocean
-
--SOI vs TNA (p=0.029*)
-
-Same Ocean
-
--SOI vs PNA (p=0.005**)
--NAO vs TNA (p=0.035*)
+Simple linear regressions were then conducted between climate indices to check for predictor autocorrelation.
 
 ::::{.panel-tabset}
 ### Different Ocean
+
+**Strongest & Weakest Relationships:**
+
+- SOI vs TNA | SOI = -1.126x | p = 0.029*
+- PNA vs NAO | PNA = 0.008x | p = 0.927
+
+
 ```{r}
 #| echo: false
 knitr::kable(broom::tidy(lm(data=complete_table,soi_index~nao_index)),digits=3,
@@ -752,6 +809,12 @@ knitr::kable(broom::tidy(lm(data=complete_table,pna_index~tna_index)),digits=3,
              caption="PNA vs TNA")
 ```
 ### Same Ocean
+
+**Strongest & Weakest Relationships:**
+
+- SOI vs PNA | SOI = -0.487x | p = 0.005**
+- NAO vs TNA | PNA = -0.569x | p = 0.035*
+ 
 ```{r}
 #| echo: false
 knitr::kable(broom::tidy(lm(data=complete_table,soi_index~pna_index)),digits=3,
@@ -760,13 +823,37 @@ knitr::kable(broom::tidy(lm(data=complete_table,nao_index~tna_index)),digits=3,
              caption="NAO vs TNA")
 ```
 ::::
+# Discussion
 
+The preliminary time series indicate robust relationships between temperatures of different cities, as the curves nearly align perfectly. Some variations are present in the shape, where Toronto and Buffalo have the most similar shapes, in addition to Pittsburgh and Philadelphia. Relationships are still present but less clear with the time series of snowfall. This is likely due to the influence of lake-effect snowfall on Toronto and Buffalo and differences in storm tracks.
+
+Out of the four climate indices used in this study, the North Atlantic Oscillation (NAO) index has the strongest correlation with cold season temperature and snowfall in the four cities chosen for this study. Temperature correlations are statistically significant with Philadelphia and Pittsburgh (P < 0.01) though the Buffalo relationship is nearly significant (p = 0.061) as well. Snowfall correlations also follow a similar pattern, as correlations are significant with Philadelphia and Pittsburgh (p < 0.01). Although the temperature for Toronto and the snowfall for Buffalo variables have no significant relationships with any climate index, their strongest relationship is still with the NAO index. All temperatures variables are positively associated with NAO, while all snowfall variables are negatively associated with NAO. This suggests that cold, snowy winters are associated with a negative NAO phase. This is consistent with previous works suggesting that negative NAO phases allow for more frequent cold air outbreaks to occur in the Eastern United States as weaker pressure gradients over the Atlantic can no longer prevent Arctic air from spilling southward across Canada and into the United States (Bradbury et al., 2002). Furthermore, these cold air outbreaks can cause very cold air to pass over the warmer Great Lakes, triggering intense lake-effect snow storms (Niziol et al., 1995).
+
+The other three climate indices were the much less correlated with temperature and precipitation, with all three variables having the weakest relationship between at least two temperature or snowfall variables. The PNA index performed the worst, as it had the weakest relationship with half of all temperature and precipitation variables. It is interesting that SOI (ENSO) has little effect on temperatures or snowfall in the winter. It is possible that the effect is more significant when the ENSO anomaly is significantly high.
+
+The cities with the weakest relationships for any climate variables were Buffalo and Toronto, all which had no statistical significance. Toronto had the weakest relationship with NAO, with the lowest p-value being 0.258. Instead, the strongest relationship that did exist for Toronto was with the TNA index for its snowfall, having a p-value of 0.130. The differences that exist despite the close proximity of Toronto and Buffalo indicate that the Great Lakes may also play a role in cold season temperatures and snowfall. Aside from lake-effect snow, temperatures may also be influenced by the Great Lakes. Toronto sits on Lake Ontario, which is much deeper and thus holds more water than Lake Erie, where Buffalo resides. As water has a higher heat capacity than land, it takes longer for large bodies of water to change temperature than the air above. Therefore, Lake Erie may be affecting the air temperature of Buffalo differently than Lake Ontario, hence the differences in relationship significance between Buffalo, Toronto, and other cities not on the Great Lakes. This also explains the slight temperature variations present in the time series for those cities.
+
+Correlation between climate indices is present, especially between two indices that are calculated over the same body of water. The only significant correlation that is between two bodies of water is SOI and TNA, which may be more related due to a smaller amount of land separating the Atlantic and Pacific oceans in the tropics, and thus water temperature anomalies are more closely related. These auto correlations do not seem to affect relationships calculated between meteorological variables and individual climate indices, as all variables were at most significantly related to only one index and not correlated to any other indices correlated to that index.
+
+## Limitations
+
+Only four cities and four climate indices were used in this study due to time constraints, and assumptions regarding how climate indices affect Northeast winters are only based on four points. The ERA-5 raster data is based on modeled observational data, and may contain inaccuracies as with any type of weather model. Furthermore, the spatial resolution of the raster data is relatively coarse for a project only focused in the Northeast. 
 
 # Conclusions
 
+The NAO index has significant impacts on winter weather in the Northeast, while other indices such as SOI (ENSO) have less attributable effects. Areas further from the Great Lakes are impacted more by NAO, though cold air outbreaks caused by a negative NAO may be conducive to lake-effect snows. Although ENSO may be the most notable climate index, this study suggests that winter weather in the Northeast is not strongly influenced by ENSO in the winter.
+
+## Future Works
+
+Using spatial regression could interpret relationships on a pixel-per-pixel basis, instead of extracting four different points from each raster. Other variables, such as distance from the Great Lake, could be used to explain why certain index relationships are stronger or weaker in certain areas.
+
 # References
 
+Bradbury, J. A., Keim, B. D., & Wake, C. P. (2002). U.S. East Coast Trough Indices at 500 hPa and New England Winter Climate Variability. Journal of Climate, 15(23), 3509-3517. [https://doi.org/10.1175/1520-0442(2002)015<3509:USECTI>2.0.CO;2](https://doi.org/10.1175/1520-0442(2002)015<3509:USECTI>2.0.CO;2){.uri}
+
 National Oceanic And Atmospheric Administration. (2026). *Understanding El Niño and ENSO*. <https://www.noaa.gov/understanding-el-nino>
+
+Niziol, T. A., Snyder, W. R., & Waldstreicher, J. S. (1995). Winter Weather Forecasting throughout the Eastern United States. Part IV: Lake Effect Snow. Weather and Forecasting, 10(1), 61-77. [https://doi.org/10.1175/1520-0434(1995)010<0061:WWFTTE>2.0.CO;2](https://doi.org/10.1175/1520-0434(1995)010<0061:WWFTTE>2.0.CO;2){.uri}
 
 Roebber, P. J., Bruening, S. L., Schultz, D. M., & Cortinas , J. V., Jr. (2003). Improving Snowfall Forecasting by Diagnosing Snow Density. Weather and Forecasting, 18(2), 264-287. [https://doi.org/10.1175/1520-0434(2003)018\<0264:ISFBDS\>2.0.C):2](https://doi.org/10.1175/1520-0434(2003)018%3C0264:ISFBDS%3E2.0.CO;2){.uri}
 
