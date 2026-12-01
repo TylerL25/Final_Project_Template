@@ -847,15 +847,3 @@ The NAO index has significant impacts on winter weather in the Northeast, while 
 ## Future Works
 
 Using spatial regression could interpret relationships on a pixel-per-pixel basis, instead of extracting four different points from each raster. Other variables, such as distance from the Great Lake, could be used to explain why certain index relationships are stronger or weaker in certain areas.
-
-# References
-
-Bradbury, J. A., Keim, B. D., & Wake, C. P. (2002). U.S. East Coast Trough Indices at 500 hPa and New England Winter Climate Variability. Journal of Climate, 15(23), 3509-3517. [https://doi.org/10.1175/1520-0442(2002)015<3509:USECTI>2.0.CO;2](https://doi.org/10.1175/1520-0442(2002)015<3509:USECTI>2.0.CO;2){.uri}
-
-National Oceanic And Atmospheric Administration. (2026). *Understanding El Niño and ENSO*. <https://www.noaa.gov/understanding-el-nino>
-
-Niziol, T. A., Snyder, W. R., & Waldstreicher, J. S. (1995). Winter Weather Forecasting throughout the Eastern United States. Part IV: Lake Effect Snow. Weather and Forecasting, 10(1), 61-77. [https://doi.org/10.1175/1520-0434(1995)010<0061:WWFTTE>2.0.CO;2](https://doi.org/10.1175/1520-0434(1995)010<0061:WWFTTE>2.0.CO;2){.uri}
-
-Roebber, P. J., Bruening, S. L., Schultz, D. M., & Cortinas , J. V., Jr. (2003). Improving Snowfall Forecasting by Diagnosing Snow Density. Weather and Forecasting, 18(2), 264-287. [https://doi.org/10.1175/1520-0434(2003)018\<0264:ISFBDS\>2.0.C):2](https://doi.org/10.1175/1520-0434(2003)018%3C0264:ISFBDS%3E2.0.CO;2){.uri}
-
-Seager, R., Y. Kushnir, J. Nakamura, M. Ting, and N. Naik. (2010). Northern Hemisphere winter snow anomalies: ENSO, NAO and the winter of 2009/10. *Geophys. Res. Lett., 37*(14), Article L14703.<https://doi.org/10.1029/2010GL043830>
