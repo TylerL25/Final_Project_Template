@@ -44,9 +44,23 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "Project Sources",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Climate Data Store\nNOAA Physical Science Laboratory"
+  },
+  {
+    "objectID": "about.html#data-sources",
+    "href": "about.html#data-sources",
+    "title": "Project Sources",
+    "section": "",
+    "text": "Climate Data Store\nNOAA Physical Science Laboratory"
+  },
+  {
+    "objectID": "about.html#references",
+    "href": "about.html#references",
+    "title": "Project Sources",
+    "section": "References",
+    "text": "References\nBradbury, J. A., Keim, B. D., & Wake, C. P. (2002). U.S. East Coast Trough Indices at 500 hPa and New England Winter Climate Variability. Journal of Climate, 15(23), 3509-3517. https://doi.org/10.1175/1520-0442(2002)015&lt;3509:USECTI&gt;2.0.CO;2\nNational Oceanic And Atmospheric Administration. (2026). Understanding El Niño and ENSO. https://www.noaa.gov/understanding-el-nino\nNiziol, T. A., Snyder, W. R., & Waldstreicher, J. S. (1995). Winter Weather Forecasting throughout the Eastern United States. Part IV: Lake Effect Snow. Weather and Forecasting, 10(1), 61-77. https://doi.org/10.1175/1520-0434(1995)010&lt;0061:WWFTTE&gt;2.0.CO;2\nRoebber, P. J., Bruening, S. L., Schultz, D. M., & Cortinas , J. V., Jr. (2003). Improving Snowfall Forecasting by Diagnosing Snow Density. Weather and Forecasting, 18(2), 264-287. https://doi.org/10.1175/1520-0434(2003)018&lt;0264:ISFBDS&gt;2.0.C):2\nSeager, R., Y. Kushnir, J. Nakamura, M. Ting, and N. Naik. (2010). Northern Hemisphere winter snow anomalies: ENSO, NAO and the winter of 2009/10. Geophys. Res. Lett., 37(14), Article L14703.https://doi.org/10.1029/2010GL043830"
   },
   {
     "objectID": "data/Readme.html",
