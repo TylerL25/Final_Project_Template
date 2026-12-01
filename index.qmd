@@ -49,7 +49,7 @@ ERA5 Data that was downloaded for this study are for two weather variables, aver
 
 ### Getting Started
 
-All required packages were loaded into the work space. `ncdf4`,`rasterVis`,`tidyterra`, and `tigris` needed to be intsalled first before being loaded in.
+All required packages were loaded into the work space. `ncdf4`,`rasterVis`,`tidyterra`, and `tigris` needed to be installed first before being loaded in.
 
 ```{r}
 #| code-fold: true
